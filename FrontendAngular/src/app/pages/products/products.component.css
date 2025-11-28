@@ -1,0 +1,27 @@
+.card {
+  transition: transform 0.1s ease;
+}
+
+  .card:hover {
+    transform: scale(1.02);
+  }
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr 80px auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.cart-price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 80px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #ccc;
+  padding-top: 6px;
+}

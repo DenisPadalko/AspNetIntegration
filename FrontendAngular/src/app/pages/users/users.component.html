@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Users</h3>
+    <div class="d-flex gap-2">
+      <button class="btn btn-secondary" (click)="load()">Reload</button>
+      <button class="btn btn-success" data-bs-toggle="collapse" data-bs-target="#addUserForm">Add user</button>
+    </div>
+  </div>
+
+  <div id="addUserForm" class="collapse mb-3">
+    <div class="card card-body">
+      <form (ngSubmit)="createUser()">
+        <div class="row g-2">
+          <div class="col-md-5">
+            <input class="form-control" placeholder="Username" [(ngModel)]="newUser.username" name="username" />
+          </div>
+          <div class="col-md-5">
+            <input class="form-control" placeholder="Password" [(ngModel)]="newUser.password" name="password" type="password" />
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100" [disabled]="loading">
+              {{ loading ? 'Creating...' : 'Create User' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th style="width:80px;">ID</th>
+          <th>Username</th>
+          <th style="width:140px;">Role</th>
+          <th style="width:380px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td>{{ u.id }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.role }}</td>
+          <td>
+            <div class="btn-group btn-group-sm" role="group">
+              <button class="btn btn-primary" (click)="changeRole(u.id,'User')">User</button>
+              <button class="btn btn-warning" (click)="changeRole(u.id,'Seller')">Seller</button>
+              <button class="btn btn-info text-white" (click)="changeRole(u.id,'Admin')">Admin</button>
+            </div>
+            <button class="btn btn-danger btn-sm ms-2" (click)="deleteUser(u.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

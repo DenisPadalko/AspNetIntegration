@@ -1,0 +1,26 @@
+<div class="container">
+  <div class="card">
+    <div class="card-body">
+      <h4>Profile</h4>
+      <div class="mb-2">Username: <strong>{{ me?.username }}</strong></div>
+      <div class="mb-3">Role: <strong>{{ me?.role }}</strong></div>
+
+      <div class="mb-3">
+        <label class="form-label">New username</label>
+        <input class="form-control" [(ngModel)]="newUsername" name="newUsername" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Current password</label>
+        <input type="password" class="form-control" [(ngModel)]="currentPassword" name="currentPassword" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">New password</label>
+        <input type="password" class="form-control" [(ngModel)]="newPassword" name="newPassword" />
+      </div>
+
+      <button class="btn btn-primary" (click)="update()">Save</button>
+    </div>
+  </div>
+</div>

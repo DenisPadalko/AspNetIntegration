@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>User</th>
+          <th style="width:220px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders">
+          <td>{{ o.id }}</td>
+          <td>
+            <div *ngFor="let i of o.items">
+              {{ i.productName }} × {{ i.quantity }} ({{ i.unitPrice.toFixed(2) }}₴)
+            </div>
+          </td>
+          <td>{{ o.totalPrice?.toFixed(2) }}₴</td>
+          <td>{{ o.status }}</td>
+          <td>{{ o.userName }}</td>
+          <td>
+            <button class="btn btn-success btn-sm me-2" (click)="updateStatus(o.id,'Confirmed')">Confirm</button>
+            <button class="btn btn-danger btn-sm" (click)="updateStatus(o.id,'Rejected')">Reject</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
